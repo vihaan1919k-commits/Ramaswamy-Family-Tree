@@ -3,912 +3,1125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramaswamy Family Tree — Living Heritage Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Ramaswamy Family Heritage</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink:    #1C1917;
-  --paper:  #FAF7F2;
-  --gold:   #B45309;
-  --gold-lt:#FEF3C7;
-  --rust:   #C2410C;
-  --teal:   #0F766E;
-  --teal-lt:#CCFBF1;
-  --navy:   #1E3A5F;
-  --navy-lt:#DBEAFE;
-  --plum:   #6B21A8;
-  --plum-lt:#F3E8FF;
-  --rose:   #BE185D;
-  --rose-lt:#FCE7F3;
-  --sage:   #3D6B4F;
-  --sage-lt:#D1FAE5;
-  --slate:  #64748B;
-  --line:   #E5E0D8;
+  /* Backgrounds */
+  --bg:        #F4F8FB;
+  --bg2:       #EBF3F8;
+  --white:     #FFFFFF;
+  --surface:   #F0F6FA;
+
+  /* Primary Blues & Teals */
+  --navy:      #1B3A5C;
+  --blue:      #2563A8;
+  --blue-mid:  #3B82C4;
+  --blue-lt:   #DBEAFE;
+  --blue-xl:   #EFF6FF;
+  --teal:      #0D7377;
+  --teal-mid:  #14A5A9;
+  --teal-lt:   #CCFBF1;
+  --teal-xl:   #F0FDFB;
+  --cyan:      #0891B2;
+  --cyan-lt:   #CFFAFE;
+
+  /* Accent warmth (small pops only) */
+  --amber:     #D97706;
+  --amber-lt:  #FEF3C7;
+  --rose:      #E11D48;
+  --rose-lt:   #FFE4E6;
+  --sage:      #059669;
+  --sage-lt:   #D1FAE5;
+  --plum:      #7C3AED;
+  --plum-lt:   #EDE9FE;
+
+  /* Text */
+  --ink:       #1E293B;
+  --ink2:      #334155;
+  --muted:     #64748B;
+  --faint:     #94A3B8;
+
+  /* Borders */
+  --line:      #CBD5E1;
+  --line-lt:   #E2E8F0;
+
+  /* Gen colors — all blues/teals family */
+  --g0-color:  #1B3A5C;
+  --g1-color:  #0D7377;
+  --g2-color:  #2563A8;
+  --g3-color:  #0891B2;
+  --g4-color:  #7C3AED;
+  --g5-color:  #059669;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--paper);
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* ── DECORATIVE BACKGROUND ── */
+/* Subtle dot pattern */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(180,83,9,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 80% at 90% 100%, rgba(30,58,95,0.07) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B45309' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image: radial-gradient(circle, #C8DCF0 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
 }
 
-/* ── HEADER ── */
+/* Top color wash */
+body::after {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; height: 380px;
+  z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(37,99,168,0.06) 0%, transparent 100%);
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
 header {
-  position: relative; z-index: 10;
+  position: relative; z-index: 100;
   background: var(--navy);
   padding: 0 32px;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; flex-wrap: wrap;
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 4px 24px rgba(30,58,95,0.25);
-  min-height: 80px;
+  gap: 16px; flex-wrap: wrap; min-height: 68px;
+  box-shadow: 0 4px 20px rgba(27,58,92,0.25);
 }
-.header-left { display: flex; align-items: center; gap: 16px; }
-.tree-icon { font-size: 36px; animation: sway 4s ease-in-out infinite; }
-@keyframes sway { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
-.header-title h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(18px, 3vw, 26px);
-  color: #FAF7F2; font-weight: 900; letter-spacing: 0.5px;
-}
-.header-title p { font-size: 12px; color: rgba(250,247,242,0.6); margin-top: 2px; font-family: 'DM Mono', monospace; }
-.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-.hdr-stat {
-  background: rgba(250,247,242,0.08);
-  border: 1px solid rgba(250,247,242,0.15);
-  border-radius: 8px; padding: 6px 14px; text-align: center;
+.hdr-brand { display: flex; align-items: center; gap: 14px; }
+.hdr-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--teal-mid), var(--cyan));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(13,115,119,0.4);
 }
-.hdr-stat .n { font-size: 20px; font-weight: 700; color: #FCD34D; font-family:'DM Mono',monospace; }
-.hdr-stat .l { font-size: 10px; color: rgba(250,247,242,0.6); }
+.hdr-title {
+  font-family: 'Lora', serif;
+  font-size: clamp(15px, 2.5vw, 21px);
+  font-weight: 700; color: #FFFFFF;
+}
+.hdr-sub {
+  font-size: 10px; color: rgba(255,255,255,0.5);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1.5px; margin-top: 2px;
+}
+
+.hdr-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hdr-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px; padding: 6px 16px; text-align: center;
+}
+.hdr-pill .n {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px; font-weight: 500; color: #93C5FD;
+}
+.hdr-pill .l { font-size: 9px; color: rgba(255,255,255,0.45); letter-spacing: 0.5px; }
 
 .dl-btn {
-  background: var(--gold); color: white; border: none; border-radius: 8px;
-  padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+  background: var(--teal-mid); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 10px 20px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: 'Nunito', sans-serif;
+  letter-spacing: 0.3px; transition: all 0.2s;
   display: flex; align-items: center; gap: 6px;
-  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
-  box-shadow: 0 2px 8px rgba(180,83,9,0.4);
+  box-shadow: 0 2px 10px rgba(13,115,119,0.3);
 }
-.dl-btn:hover { background: #92400E; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(180,83,9,0.5); }
+.dl-btn:hover { background: var(--teal); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,115,119,0.4); }
 
-/* ── BREADCRUMB ── */
+/* ══════════════════════════════
+   BREADCRUMB
+══════════════════════════════ */
 #breadcrumb {
-  position: relative; z-index: 10;
-  background: white; border-bottom: 1px solid var(--line);
-  padding: 10px 32px; display: flex; align-items: center; gap: 6px;
-  flex-wrap: wrap; min-height: 48px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  position: relative; z-index: 90;
+  background: var(--white);
+  border-bottom: 1px solid var(--line-lt);
+  padding: 10px 32px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  min-height: 46px;
+  box-shadow: 0 1px 4px rgba(27,58,92,0.06);
 }
 .bc-btn {
-  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
-  padding: 5px 14px; border-radius: 20px; border: none; cursor: pointer;
-  background: var(--navy); color: white;
-  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1.5px solid var(--line);
+  cursor: pointer; color: var(--ink2);
+  background: var(--white); transition: all 0.18s;
 }
-.bc-btn:hover { background: var(--rust); transform: translateY(-1px); }
-.bc-btn.active { background: var(--line); color: var(--slate); cursor: default; }
-.bc-sep { color: var(--slate); font-size: 16px; }
+.bc-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.bc-btn.active { background: var(--blue-xl); color: var(--blue); border-color: var(--blue-lt); cursor: default; }
+.bc-sep { color: var(--faint); font-size: 16px; }
 
-/* ── MAIN LAYOUT ── */
-#app { position: relative; z-index: 5; padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+/* ══════════════════════════════
+   MAIN
+══════════════════════════════ */
+#app { position: relative; z-index: 5; padding: 28px 32px; max-width: 1440px; margin: 0 auto; }
 
-/* ── STATS BAR ── */
+/* ══════════════════════════════
+   WELCOME BANNER
+══════════════════════════════ */
+.welcome {
+  background: var(--white);
+  border: 1px solid var(--line-lt);
+  border-radius: 22px; padding: 36px 40px; margin-bottom: 24px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(27,58,92,0.08);
+}
+.welcome::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--blue), var(--teal-mid), var(--cyan), var(--sage));
+}
+.welcome::after {
+  content: '🌳';
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+  font-size: 110px; opacity: 0.05; pointer-events: none;
+}
+.welcome h2 {
+  font-family: 'Lora', serif;
+  font-size: clamp(22px, 3.5vw, 36px); font-weight: 700;
+  color: var(--navy); line-height: 1.2;
+}
+.welcome h2 em { color: var(--teal); font-style: italic; }
+.welcome p { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.7; max-width: 600px; }
+.lineage-strip {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  margin-top: 18px;
+}
+.ls-node {
+  background: var(--blue-xl); border: 1px solid var(--blue-lt);
+  border-radius: 8px; padding: 5px 13px;
+  font-size: 12px; font-weight: 600; color: var(--blue);
+  font-family: 'JetBrains Mono', monospace;
+}
+.ls-arr { color: var(--faint); font-size: 16px; }
+
+/* ══════════════════════════════
+   STATS
+══════════════════════════════ */
 .stats-row {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
-  gap: 14px; margin-bottom: 28px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 12px; margin-bottom: 24px;
 }
 .stat-card {
-  background: white; border-radius: 14px; padding: 18px 20px;
-  border: 1px solid var(--line);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-  display: flex; flex-direction: column; gap: 4px;
+  background: var(--white); border-radius: 16px; padding: 18px 16px;
+  border: 1px solid var(--line-lt); text-align: center;
+  box-shadow: 0 2px 10px rgba(27,58,92,0.06);
   transition: transform 0.2s, box-shadow 0.2s;
   position: relative; overflow: hidden;
 }
-.stat-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-}
-.stat-card.s1::before { background: var(--navy); }
-.stat-card.s2::before { background: var(--teal); }
-.stat-card.s3::before { background: var(--gold); }
-.stat-card.s4::before { background: var(--plum); }
-.stat-card.s5::before { background: var(--rust); }
-.stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
-.stat-card .icon { font-size: 22px; margin-bottom: 4px; }
-.stat-card .num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--ink); }
-.stat-card .lbl { font-size: 11px; color: var(--slate); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(27,58,92,0.12); }
+.stat-card .sbar { position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0; }
+.stat-card .si { font-size: 22px; margin-bottom: 6px; }
+.stat-card .sn { font-family: 'Lora', serif; font-size: 34px; font-weight: 700; color: var(--navy); }
+.stat-card .sl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; font-weight: 600; }
 
-/* ── SECTION TITLE ── */
-.section-label {
-  font-family: 'Playfair Display', serif;
-  font-size: 14px; font-weight: 700; color: var(--slate);
-  text-transform: uppercase; letter-spacing: 2px;
-  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+/* ══════════════════════════════
+   GEN BAR
+══════════════════════════════ */
+.gen-bar {
+  display: flex; background: var(--white);
+  border: 1px solid var(--line-lt); border-radius: 14px;
+  overflow: hidden; margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(27,58,92,0.05);
 }
-.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.gen-tab {
+  flex: 1; padding: 13px 8px; text-align: center;
+  cursor: pointer; border-right: 1px solid var(--line-lt);
+  transition: all 0.18s; position: relative;
+}
+.gen-tab:last-child { border-right: none; }
+.gen-tab:hover { background: var(--bg2); }
+.gen-tab.active { background: var(--navy); }
+.gen-tab.active .gt-label { color: rgba(255,255,255,0.5); }
+.gen-tab.active .gt-name  { color: #fff; }
+.gen-tab.active .gt-count { color: #93C5FD; }
+.gen-tab .gt-label { font-size: 9px; color: var(--faint); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.gen-tab .gt-name  { font-family: 'Lora', serif; font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 3px; }
+.gen-tab .gt-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 3px; font-weight: 500; }
 
-/* ── PERSON CARDS ── */
-.cards-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+/* ══════════════════════════════
+   SEARCH
+══════════════════════════════ */
+.search-wrap { position: relative; margin-bottom: 24px; }
+.search-inp {
+  width: 100%; padding: 14px 20px 14px 50px;
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 14px; font-family: 'Nunito', sans-serif;
+  font-size: 14px; color: var(--ink); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(27,58,92,0.05);
+}
+.search-inp::placeholder { color: var(--faint); }
+.search-inp:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(59,130,196,0.12); }
+.search-icon { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+.search-hits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.search-hit {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 7px 14px; font-size: 12px;
+  cursor: pointer; color: var(--ink2);
+  display: flex; align-items: center; gap: 7px;
+  transition: all 0.15s; font-weight: 600;
+}
+.search-hit:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-.person-card {
-  background: white; border-radius: 16px; padding: 18px 16px;
-  min-width: 150px; max-width: 200px; flex: 1;
-  border: 2px solid var(--line);
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  cursor: pointer; transition: all 0.22s cubic-bezier(.34,1.56,.64,1);
-  position: relative; overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+/* ══════════════════════════════
+   SECTION LABEL
+══════════════════════════════ */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 2px;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
 }
-.person-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line-lt); }
+.sec-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ══════════════════════════════
+   ★ COUPLE CARD
+══════════════════════════════ */
+.cards-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+
+.couple-card {
+  background: var(--white);
+  border: 1.5px solid var(--line-lt);
+  border-radius: 20px; overflow: hidden;
+  min-width: 240px; max-width: 360px; flex: 1;
+  transition: all 0.25s cubic-bezier(.34,1.4,.64,1);
+  cursor: pointer; position: relative;
+  box-shadow: 0 3px 14px rgba(27,58,92,0.07);
 }
-.person-card:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+.couple-card.clickable:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 16px 40px rgba(27,58,92,0.14);
+  border-color: var(--blue-mid);
 }
-.person-card.clickable:hover { border-color: var(--gold); }
-.person-card.clickable::after {
-  content: 'Tap to explore ▼';
-  font-size: 9px; color: var(--gold); font-weight: 700;
-  margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+.couple-card.no-kids { cursor: default; }
+.couple-card.no-kids:hover { transform: none; box-shadow: 0 3px 14px rgba(27,58,92,0.07); }
+
+/* Top stripe per gen */
+.couple-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 2;
 }
-.person-card.no-kids::after {
-  content: 'Leaf node 🍃';
-  font-size: 9px; color: var(--slate); margin-top: 6px;
+/* Gen 0 */
+.cc-g0::before { background: linear-gradient(90deg, #1B3A5C, #2563A8); }
+.cc-g0 { background: linear-gradient(160deg, #EFF6FF 0%, #fff 55%); }
+/* Gen 1 */
+.cc-g1::before { background: linear-gradient(90deg, #0D7377, #14A5A9); }
+.cc-g1 { background: linear-gradient(160deg, #F0FDFB 0%, #fff 55%); }
+/* Gen 2 male */
+.cc-g2m::before { background: linear-gradient(90deg, #2563A8, #3B82C4); }
+.cc-g2m { background: linear-gradient(160deg, #EFF6FF 0%, #fff 55%); }
+/* Gen 2 female */
+.cc-g2f::before { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+.cc-g2f { background: linear-gradient(160deg, #ECFEFF 0%, #fff 55%); }
+/* Gen 3 male */
+.cc-g3m::before { background: linear-gradient(90deg, #0891B2, #14A5A9); }
+.cc-g3m { background: linear-gradient(160deg, #ECFEFF 0%, #fff 55%); }
+/* Gen 3 female */
+.cc-g3f::before { background: linear-gradient(90deg, #7C3AED, #9D65F0); }
+.cc-g3f { background: linear-gradient(160deg, #EDE9FE 0%, #fff 55%); }
+/* Gen 4 male */
+.cc-g4m::before { background: linear-gradient(90deg, #7C3AED, #6D28D9); }
+.cc-g4m { background: linear-gradient(160deg, #EDE9FE 0%, #fff 55%); }
+/* Gen 4 female */
+.cc-g4f::before { background: linear-gradient(90deg, #059669, #10B981); }
+.cc-g4f { background: linear-gradient(160deg, #ECFDF5 0%, #fff 55%); }
+/* Gen 5 */
+.cc-g5m::before { background: linear-gradient(90deg, #059669, #0D7377); }
+.cc-g5m { background: linear-gradient(160deg, #ECFDF5 0%, #fff 55%); }
+.cc-g5f::before { background: linear-gradient(90deg, #D97706, #F59E0B); }
+.cc-g5f { background: linear-gradient(160deg, #FFFBEB 0%, #fff 55%); }
+/* Pending */
+.cc-pending::before { background: linear-gradient(90deg, #94A3B8, #CBD5E1); }
+.cc-pending { background: #F8FAFC; opacity: 0.85; }
+
+/* ── CARD BODY ── */
+.cc-body { padding: 20px 18px 16px; padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Badge */
+.cc-badge {
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500;
+  padding: 3px 8px; border-radius: 8px; letter-spacing: 0.5px;
+}
+.bg-g0 { background: #DBEAFE; color: #1B3A5C; }
+.bg-g1 { background: #CCFBF1; color: #0D7377; }
+.bg-g2 { background: #DBEAFE; color: #2563A8; }
+.bg-g3 { background: #CFFAFE; color: #0891B2; }
+.bg-g4 { background: #EDE9FE; color: #7C3AED; }
+.bg-g5 { background: #D1FAE5; color: #059669; }
+
+/* ── COUPLE ROW ── */
+.cc-couple-row {
+  display: flex; align-items: stretch; gap: 0;
+  background: var(--bg); border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line-lt);
+}
+.cc-person {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  padding: 14px 10px; min-width: 0;
+}
+.cc-person.husband { background: #EFF6FF; }
+.cc-person.wife    { background: #F0FDFB; }
+.cc-person .av { font-size: 28px; margin-bottom: 6px; }
+.cc-person .pname {
+  font-family: 'Lora', serif; font-size: 13px; font-weight: 700;
+  color: var(--navy); line-height: 1.3; word-break: break-word;
+}
+.cc-person .prole { font-size: 10px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+
+/* Heart divider */
+.cc-heart {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0; padding: 0; flex-shrink: 0;
+  background: linear-gradient(180deg, #EFF6FF 50%, #F0FDFB 50%);
+  width: 36px;
+}
+.heart-icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #E11D48, #F43F5E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: white;
+  box-shadow: 0 2px 10px rgba(225,29,72,0.35);
+  flex-shrink: 0; z-index: 1;
+  animation: heartbeat 2.8s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,100%{ transform: scale(1); }
+  14%    { transform: scale(1.12); }
+  28%    { transform: scale(1); }
+  42%    { transform: scale(1.07); }
 }
 
-/* Gen-based card colours */
-.gcard-0::before { background: var(--navy); }
-.gcard-0 { background: linear-gradient(160deg, #EFF6FF, white); }
-.gcard-1::before { background: var(--teal); }
-.gcard-1 { background: linear-gradient(160deg, #F0FDFA, white); }
-.gcard-2m::before { background: var(--sage); }
-.gcard-2m { background: linear-gradient(160deg, #ECFDF5, white); }
-.gcard-2f::before { background: var(--rose); }
-.gcard-2f { background: linear-gradient(160deg, #FDF2F8, white); }
-.gcard-3m::before { background: var(--gold); }
-.gcard-3m { background: linear-gradient(160deg, #FFFBEB, white); }
-.gcard-3f::before { background: var(--plum); }
-.gcard-3f { background: linear-gradient(160deg, #FAF5FF, white); }
-.gcard-4m::before { background: var(--rust); }
-.gcard-4m { background: linear-gradient(160deg, #FFF7ED, white); }
-.gcard-4f::before { background: var(--rose); }
-.gcard-4f { background: linear-gradient(160deg, #FFF1F2, white); }
-.gcard-5m::before { background: #7C3AED; }
-.gcard-5m { background: linear-gradient(160deg, #EDE9FE, white); }
-.gcard-5f::before { background: var(--rose); }
-.gcard-5f { background: linear-gradient(160deg, #FCE7F3, white); }
+/* ── SINGLE CARD (unmarried/pending) ── */
+.cc-single {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  background: var(--bg); border-radius: 14px; border: 1px solid var(--line-lt);
+}
+.cc-single .av { font-size: 30px; flex-shrink: 0; }
+.cc-single .info .pname {
+  font-family: 'Lora', serif; font-size: 14px; font-weight: 700; color: var(--navy);
+}
+.cc-single .info .prole { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.cc-single .info .ptag {
+  display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+.tag-unmarried { background: #FFE4E6; color: #BE123C; }
+.tag-pending   { background: #FEF3C7; color: #B45309; }
+.tag-na        { background: #F1F5F9; color: #64748B; }
+.tag-infant    { background: #EDE9FE; color: #7C3AED; }
+.tag-sai       { background: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; }
 
-.card-emoji { font-size: 28px; margin-bottom: 6px; }
-.card-name { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-.card-role { font-size: 10px; color: var(--slate); margin-top: 3px; }
-.card-spouse {
-  font-size: 10px; color: var(--rose); margin-top: 6px;
-  background: var(--rose-lt); border-radius: 12px; padding: 3px 10px;
-  width: 100%;
+/* ── CARD FOOTER ── */
+.cc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 10px; border-top: 1px solid var(--line-lt);
 }
-.card-spouse::before { content: '♡ '; }
-.card-badge {
-  position: absolute; top: 10px; right: 10px;
-  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
-  padding: 2px 7px; border-radius: 8px; letter-spacing: 0.5px;
+.cc-desc  { font-size: 11px; color: var(--teal); font-weight: 700; }
+.cc-explore {
+  font-size: 10px; font-weight: 800; color: var(--blue);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  opacity: 0; transition: opacity 0.2s; display: flex; align-items: center; gap: 3px;
 }
-.badge-0 { background: var(--navy); color: white; }
-.badge-1 { background: var(--teal); color: white; }
-.badge-2 { background: var(--sage); color: white; }
-.badge-3 { background: var(--gold); color: white; }
-.badge-4 { background: var(--rust); color: white; }
-.badge-5 { background: #7C3AED; color: white; }
-.card-desc-count {
-  font-size: 10px; color: var(--teal); font-weight: 600;
-  margin-top: 5px; background: var(--teal-lt); border-radius: 10px; padding: 2px 8px;
-}
+.couple-card.clickable:hover .cc-explore { opacity: 1; }
+.cc-noexp { font-size: 10px; color: var(--faint); }
 
-/* ── PERSON DETAIL HERO ── */
+/* ══════════════════════════════
+   PERSON HERO
+══════════════════════════════ */
 .person-hero {
-  background: white; border-radius: 20px; padding: 28px 32px;
-  border: 1px solid var(--line); margin-bottom: 24px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-  display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+  background: var(--white); border: 1.5px solid var(--line-lt);
+  border-radius: 24px; padding: 32px; margin-bottom: 28px;
+  box-shadow: 0 6px 32px rgba(27,58,92,0.1);
   position: relative; overflow: hidden;
 }
 .person-hero::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
 }
-.hero-g0::before { background: linear-gradient(90deg, var(--navy), var(--teal)); }
-.hero-g1::before { background: linear-gradient(90deg, var(--teal), var(--sage)); }
-.hero-g2::before { background: linear-gradient(90deg, var(--sage), var(--gold)); }
-.hero-g3::before { background: linear-gradient(90deg, var(--gold), var(--rust)); }
-.hero-g4::before { background: linear-gradient(90deg, var(--rust), var(--plum)); }
-.hero-g5::before { background: linear-gradient(90deg, #7C3AED, var(--rose)); }
+.ph-g0::before { background: linear-gradient(90deg,#1B3A5C,#2563A8,#0D7377); }
+.ph-g1::before { background: linear-gradient(90deg,#0D7377,#14A5A9,#0891B2); }
+.ph-g2::before { background: linear-gradient(90deg,#2563A8,#3B82C4,#0891B2); }
+.ph-g3::before { background: linear-gradient(90deg,#0891B2,#14A5A9,#7C3AED); }
+.ph-g4::before { background: linear-gradient(90deg,#7C3AED,#059669,#0D7377); }
+.ph-g5::before { background: linear-gradient(90deg,#059669,#14A5A9,#D97706); }
 
-.hero-avatar { font-size: 60px; flex-shrink: 0; }
-.hero-info { flex: 1; }
-.hero-name { font-family: 'Playfair Display', serif; font-size: clamp(22px,4vw,34px); font-weight: 900; color: var(--ink); }
-.hero-meta { font-size: 13px; color: var(--slate); margin-top: 4px; }
-.hero-spouse { font-size: 14px; color: var(--rose); font-weight: 600; margin-top: 8px; }
-.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.hero-couple {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.hero-person {
+  flex: 1; min-width: 140px; max-width: 220px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 22px 20px; border-radius: 18px;
+  border: 1.5px solid var(--line-lt);
+  transition: box-shadow 0.2s;
+}
+.hero-person.husband { background: #EFF6FF; }
+.hero-person.wife    { background: #F0FDFB; }
+.hero-person .av { font-size: 48px; margin-bottom: 10px; }
+.hero-person .pname {
+  font-family: 'Lora', serif; font-size: 20px; font-weight: 700; color: var(--navy);
+}
+.hero-person .prole { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+.hero-heart {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.hero-heart-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #E11D48, #F43F5E);
+  display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;
+  box-shadow: 0 4px 20px rgba(225,29,72,0.3), 0 0 0 6px rgba(225,29,72,0.08);
+  animation: heartbeat 2.8s ease-in-out infinite;
+}
+.hero-married-lbl {
+  font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .chip {
-  font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
-  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.3px; border: 1px solid transparent;
 }
-.chip-gen  { background: var(--navy-lt); color: var(--navy); }
-.chip-ch   { background: var(--sage-lt); color: var(--sage); }
-.chip-desc { background: var(--teal-lt); color: var(--teal); }
-.chip-male { background: var(--navy-lt); color: var(--navy); }
-.chip-female { background: var(--rose-lt); color: var(--rose); }
+.chip-gen  { background: var(--blue-xl); color: var(--navy); border-color: var(--blue-lt); }
+.chip-ch   { background: var(--teal-lt); color: var(--teal); border-color: #99F6E4; }
+.chip-desc { background: var(--cyan-lt); color: var(--cyan); border-color: #A5F3FC; }
+.chip-note { background: var(--plum-lt); color: var(--plum); border-color: #DDD6FE; }
 
-/* ── UNMARRIED / PENDING TAG ── */
-.tag-unmarried { background: #FEE2E2; color: #991B1B; border-radius: 10px; padding: 2px 8px; font-size: 10px; font-weight: 600; }
-.tag-pending   { background: #FEF3C7; color: #92400E; border-radius: 10px; padding: 2px 8px; font-size: 10px; font-weight: 600; }
-.tag-married   { background: #D1FAE5; color: #065F46; border-radius: 10px; padding: 2px 8px; font-size: 10px; font-weight: 600; }
-.tag-sai       { background: #FEF3C7; color: #B45309; border-radius: 10px; padding: 2px 8px; font-size: 10px; font-weight: 700; }
-
-/* ── HOME WELCOME BANNER ── */
-.welcome-banner {
-  background: linear-gradient(135deg, var(--navy) 0%, #2D5A8E 50%, var(--teal) 100%);
-  border-radius: 20px; padding: 36px 40px; margin-bottom: 28px; color: white;
-  position: relative; overflow: hidden;
-}
-.welcome-banner::before {
-  content: '🌳'; position: absolute; right: 32px; top: 50%; transform: translateY(-50%);
-  font-size: 100px; opacity: 0.15; pointer-events: none;
-}
-.welcome-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px,4vw,36px); font-weight: 900; }
-.welcome-banner p { font-size: 14px; opacity: 0.8; margin-top: 8px; max-width: 600px; line-height: 1.6; }
-.welcome-banner .lineage {
-  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-  margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 13px;
-}
-.lineage-step { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 12px; }
-.lineage-arr  { opacity: 0.5; }
-
-/* ── GEN TIMELINE ── */
-.gen-timeline {
-  display: flex; gap: 0; margin-bottom: 28px; overflow-x: auto;
-  background: white; border-radius: 14px; border: 1px solid var(--line);
-  padding: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-.gen-pill {
-  flex: 1; min-width: 80px; padding: 14px 10px; text-align: center;
-  cursor: pointer; transition: all 0.2s; border-right: 1px solid var(--line);
-  position: relative;
-}
-.gen-pill:last-child { border-right: none; }
-.gen-pill:hover { background: var(--paper); }
-.gen-pill.active { background: var(--navy); color: white; }
-.gen-pill .gp-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
-.gen-pill .gp-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; margin-top: 3px; }
-.gen-pill .gp-count { font-family: 'DM Mono', monospace; font-size: 11px; margin-top: 4px; color: var(--gold); }
-.gen-pill.active .gp-label, .gen-pill.active .gp-count { color: rgba(255,255,255,0.7); }
-.gen-pill.active .gp-name { color: white; }
-
-/* ── SEARCH BAR ── */
-.search-wrap { position: relative; margin-bottom: 24px; }
-.search-inp {
-  width: 100%; padding: 14px 20px 14px 48px;
-  border: 2px solid var(--line); border-radius: 14px;
-  font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink);
-  background: white; outline: none; transition: border-color 0.2s;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-.search-inp:focus { border-color: var(--navy); }
-.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; }
-.search-results { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-.search-result-tag {
-  background: white; border: 1px solid var(--line); border-radius: 10px;
-  padding: 6px 14px; font-size: 12px; cursor: pointer;
-  transition: all 0.15s; display: flex; align-items: center; gap: 6px;
-}
-.search-result-tag:hover { background: var(--navy); color: white; border-color: var(--navy); }
-
-/* ── FOOTER ── */
-footer {
-  position: relative; z-index: 5;
-  text-align: center; padding: 24px; color: var(--slate);
-  font-size: 12px; border-top: 1px solid var(--line);
-  margin-top: 40px; font-family: 'DM Mono', monospace;
-}
-
-/* ── ANIMATIONS ── */
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-up { animation: fadeUp 0.35s ease forwards; }
-.fade-up-d1 { animation-delay: 0.05s; }
-.fade-up-d2 { animation-delay: 0.10s; }
-.fade-up-d3 { animation-delay: 0.15s; }
+.fade-up         { animation: fadeUp 0.38s ease forwards; }
+.d1 { animation-delay: 0.06s; opacity: 0; }
+.d2 { animation-delay: 0.12s; opacity: 0; }
+.d3 { animation-delay: 0.18s; opacity: 0; }
+.d4 { animation-delay: 0.24s; opacity: 0; }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 600px) {
-  #app { padding: 16px; }
-  header { padding: 12px 16px; }
-  #breadcrumb { padding: 8px 16px; }
-  .person-hero { padding: 20px; }
-  .welcome-banner { padding: 24px; }
-  .welcome-banner::before { display: none; }
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  position: relative; z-index: 5; text-align: center;
+  padding: 24px 20px; color: var(--faint); font-size: 11px;
+  border-top: 1px solid var(--line-lt); margin-top: 40px;
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px;
 }
+footer strong { color: var(--blue); }
 
-/* ── PRINT / DOWNLOAD STYLE ── */
-@media print {
-  body::before, .dl-btn, #breadcrumb, .search-wrap { display: none !important; }
-  body { background: white; }
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:640px){
+  #app { padding: 14px; }
+  header, #breadcrumb { padding-left: 14px; padding-right: 14px; }
+  .couple-card { min-width: 100%; max-width: 100%; }
+  .hero-couple { flex-direction: column; align-items: center; }
+  .hero-person { max-width: 200px; }
+  .welcome { padding: 22px; }
+  .welcome::after { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header>
-  <div class="header-left">
-    <div class="tree-icon">🌳</div>
-    <div class="header-title">
-      <h1>Ramaswamy Family Heritage</h1>
-      <p>LIVING FAMILY TREE · EST. GENERATION 0 · LINGAIAH ROOT</p>
+  <div class="hdr-brand">
+    <div class="hdr-icon">🌳</div>
+    <div>
+      <div class="hdr-title">Ramaswamy Family Heritage</div>
+      <div class="hdr-sub">LIVING FAMILY TREE · 5 GENERATIONS · EST. LINGAIAH</div>
     </div>
   </div>
-  <div class="header-right">
-    <div class="hdr-stat"><div class="n">5</div><div class="l">Generations</div></div>
-    <div class="hdr-stat"><div class="n">7</div><div class="l">Sons</div></div>
-    <div class="hdr-stat"><div class="n">150+</div><div class="l">Members</div></div>
+  <div class="hdr-right">
+    <div class="hdr-pill"><div class="n">5</div><div class="l">Generations</div></div>
+    <div class="hdr-pill"><div class="n">7</div><div class="l">Sons</div></div>
+    <div class="hdr-pill"><div class="n" id="total-n">—</div><div class="l">Members</div></div>
     <button class="dl-btn" onclick="downloadPage()">⬇ Download</button>
   </div>
 </header>
 
-<!-- BREADCRUMB -->
 <div id="breadcrumb">
-  <button class="bc-btn active" id="bc-home" onclick="showHome()">🏠 Home</button>
+  <button class="bc-btn active" onclick="showHome()">🏠 Home</button>
 </div>
 
-<!-- APP -->
 <div id="app"></div>
 
 <footer>
-  Ramaswamy Family Tree &nbsp;·&nbsp; Data contributed by Sai (Shankaraiah branch) &nbsp;·&nbsp; 5 Generations &nbsp;·&nbsp; 2025
+  <strong>Ramaswamy Family Heritage</strong> · Data contributed by Sai (Shankaraiah · Kanakaiah branch) · 5 Generations · 2025
 </footer>
 
 <script>
-// ════════════════════════════════════════════════
-//  DATA
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════
+   FAMILY DATA
+══════════════════════════════════════ */
 const TREE = {
-  id:"root", name:"Lingaiah", role:"Root Ancestor", gen:0, gender:"M", spouse:null,
+  id:"root",name:"Lingaiah",role:"Root Ancestor",gen:0,gender:"M",spouse:null,
   children:[{
-    id:"ramaswamy", name:"Ramaswamy", role:"Son of Lingaiah", gen:1, gender:"M", spouse:"Shivamma",
+    id:"ramaswamy",name:"Ramaswamy",role:"Son of Lingaiah",gen:1,gender:"M",spouse:"Shivamma",
     children:[
-
-// ══ SON 1 ══════════════════════════════════════════
+/* ─ SON 1 ───────────────────────── */
 {id:"son1",name:"Lingaiah (Son 1)",role:"1st Son · Eldest",gen:2,gender:"M",spouse:"Kanakamma",children:[
-  {id:"s1-monaiah",name:"Monaiah",role:"Son",gen:3,gender:"M",spouse:"Laxmamma",children:[
-    {id:"s1m-renuka",name:"Renuka",role:"Daughter",gen:4,gender:"F",spouse:"Ramu",children:[]},
-    {id:"s1m-rupa",name:"Rupa",role:"Daughter",gen:4,gender:"F",spouse:"Lingamurthy",children:[]},
-    {id:"s1m-srinu",name:"Srinu",role:"Son",gen:4,gender:"M",spouse:"Swapna",children:[]},
-    {id:"s1m-sathish",name:"Sathish",role:"Son",gen:4,gender:"M",spouse:"Anjali",children:[]},
+  {id:"s1-mon",name:"Monaiah",role:"Son",gen:3,gender:"M",spouse:"Laxmamma",children:[
+    {id:"s1m-ren",name:"Renuka",role:"Daughter",gen:4,gender:"F",spouse:"Ramu",children:[]},
+    {id:"s1m-rup",name:"Rupa",role:"Daughter",gen:4,gender:"F",spouse:"Lingamurthy",children:[]},
+    {id:"s1m-sri",name:"Srinu",role:"Son",gen:4,gender:"M",spouse:"Swapna",children:[]},
+    {id:"s1m-sat",name:"Sathish",role:"Son",gen:4,gender:"M",spouse:"Anjali",children:[]},
   ]},
-  {id:"s1-andramma",name:"Andramma",role:"Daughter",gen:3,gender:"F",spouse:"Mallaiah",children:[
-    {id:"s1a-chandrakala",name:"Chandrakala",role:"Daughter",gen:4,gender:"F",spouse:"Ravi",children:[]},
-    {id:"s1a-laxmi",name:"Laxmi",role:"Daughter",gen:4,gender:"F",spouse:"Sambasiva Rao",children:[]},
-    {id:"s1a-rani",name:"Rani",role:"Daughter",gen:4,gender:"F",spouse:"Krishna",children:[]},
-    {id:"s1a-eshwar",name:"Eshwar",role:"Son",gen:4,gender:"M",spouse:"Sarala",children:[]},
-    {id:"s1a-radhika",name:"Radhika",role:"Daughter",gen:4,gender:"F",spouse:"Shiva",children:[]},
+  {id:"s1-and",name:"Andramma",role:"Daughter",gen:3,gender:"F",spouse:"Mallaiah",children:[
+    {id:"s1a-ch",name:"Chandrakala",role:"Daughter",gen:4,gender:"F",spouse:"Ravi",children:[]},
+    {id:"s1a-lx",name:"Laxmi",role:"Daughter",gen:4,gender:"F",spouse:"Sambasiva Rao",children:[]},
+    {id:"s1a-rn",name:"Rani",role:"Daughter",gen:4,gender:"F",spouse:"Krishna",children:[]},
+    {id:"s1a-es",name:"Eshwar",role:"Son",gen:4,gender:"M",spouse:"Sarala",children:[]},
+    {id:"s1a-rd",name:"Radhika",role:"Daughter",gen:4,gender:"F",spouse:"Shiva",children:[]},
   ]},
-  {id:"s1-shivamma",name:"Shivamma",role:"Daughter",gen:3,gender:"F",spouse:"Venkataiah",children:[
-    {id:"s1s-tanuja",name:"Tanuja",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
-    {id:"s1s-jagan",name:"Jagan",role:"Son",gen:4,gender:"M",spouse:"Rani",children:[]},
-    {id:"s1s-tulasi",name:"Tulasi",role:"Daughter",gen:4,gender:"F",spouse:"Vikram",children:[]},
-    {id:"s1s-shiva",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  {id:"s1-shi",name:"Shivamma",role:"Daughter",gen:3,gender:"F",spouse:"Venkataiah",children:[
+    {id:"s1s-tn",name:"Tanuja",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
+    {id:"s1s-jg",name:"Jagan",role:"Son",gen:4,gender:"M",spouse:"Rani",children:[]},
+    {id:"s1s-tl",name:"Tulasi",role:"Daughter",gen:4,gender:"F",spouse:"Vikram",children:[]},
+    {id:"s1s-sv",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
   ]},
-  {id:"s1-anjaiah",name:"Anjaiah",role:"Son",gen:3,gender:"M",spouse:"Manamma",children:[
-    {id:"s1an-shiva",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s1an-prasanthi",name:"Prasanthi",role:"Daughter",gen:4,gender:"F",spouse:"Manoj",children:[]},
-    {id:"s1an-sravya",name:"Sravya",role:"Daughter",gen:4,gender:"F",spouse:"Srinivas",children:[]},
+  {id:"s1-anj",name:"Anjaiah",role:"Son",gen:3,gender:"M",spouse:"Manamma",children:[
+    {id:"s1an-sh",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s1an-pr",name:"Prasanthi",role:"Daughter",gen:4,gender:"F",spouse:"Manoj",children:[]},
+    {id:"s1an-sr",name:"Sravya",role:"Daughter",gen:4,gender:"F",spouse:"Srinivas",children:[]},
   ]},
-  {id:"s1-laxmamma",name:"Laxmamma",role:"Daughter",gen:3,gender:"F",spouse:"Rajaram",children:[
-    {id:"s1l-sujatha",name:"Sujatha",role:"Daughter",gen:4,gender:"F",spouse:"Ashok",children:[]},
-    {id:"s1l-swapna",name:"Swapna",role:"Daughter",gen:4,gender:"F",spouse:"Srikanth",children:[]},
+  {id:"s1-lxm",name:"Laxmamma",role:"Daughter",gen:3,gender:"F",spouse:"Rajaram",children:[
+    {id:"s1l-sj",name:"Sujatha",role:"Daughter",gen:4,gender:"F",spouse:"Ashok",children:[]},
+    {id:"s1l-sw",name:"Swapna",role:"Daughter",gen:4,gender:"F",spouse:"Srikanth",children:[]},
   ]},
-  {id:"s1-bharatamma",name:"Bharatamma",role:"Daughter",gen:3,gender:"F",spouse:"Narender",children:[
-    {id:"s1b-mahesh",name:"Mahesh",role:"Son",gen:4,gender:"M",spouse:"Munipriya",children:[]},
-    {id:"s1b-umesh",name:"Umesh",role:"Son",gen:4,gender:"M",spouse:"Srija",children:[]},
-    {id:"s1b-geeta",name:"Geeta",role:"Daughter",gen:4,gender:"F",spouse:"Nagaraju",children:[]},
+  {id:"s1-bha",name:"Bharatamma",role:"Daughter",gen:3,gender:"F",spouse:"Narender",children:[
+    {id:"s1b-mh",name:"Mahesh",role:"Son",gen:4,gender:"M",spouse:"Munipriya",children:[]},
+    {id:"s1b-um",name:"Umesh",role:"Son",gen:4,gender:"M",spouse:"Srija",children:[]},
+    {id:"s1b-gt",name:"Geeta",role:"Daughter",gen:4,gender:"F",spouse:"Nagaraju",children:[]},
   ]},
-  {id:"s1-krishnaveni",name:"Krishnaveni",role:"Daughter",gen:3,gender:"F",spouse:"Yadaiah",children:[
-    {id:"s1k-swathi",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:"Mahesh",children:[]},
+  {id:"s1-kri",name:"Krishnaveni",role:"Daughter",gen:3,gender:"F",spouse:"Yadaiah",children:[
+    {id:"s1k-sw",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:"Mahesh",children:[]},
   ]},
-  {id:"s1-padmamma",name:"Padmamma",role:"Daughter",gen:3,gender:"F",spouse:"Jagan",children:[
-    {id:"s1p-manoj",name:"Manoj",role:"Son",gen:4,gender:"M",spouse:"Prasanthi",children:[]},
-    {id:"s1p-sravanthi",name:"Sravanthi",role:"Daughter",gen:4,gender:"F",spouse:"Aravind",children:[]},
+  {id:"s1-pad",name:"Padmamma",role:"Daughter",gen:3,gender:"F",spouse:"Jagan",children:[
+    {id:"s1p-mj",name:"Manoj",role:"Son",gen:4,gender:"M",spouse:"Prasanthi",children:[]},
+    {id:"s1p-sr",name:"Sravanthi",role:"Daughter",gen:4,gender:"F",spouse:"Aravind",children:[]},
   ]},
 ]},
-
-// ══ SON 2 ══════════════════════════════════════════
+/* ─ SON 2 ───────────────────────── */
 {id:"son2",name:"Kanakaiah (Son 2)",role:"2nd Son",gen:2,gender:"M",spouse:"Narsamma & Krishtamma",children:[
-  {id:"s2-sarojana",name:"Sarojana",role:"Daughter",gen:3,gender:"F",spouse:"Mallaiah",children:[
-    {id:"s2sa-saradha",name:"Saradha",role:"Daughter",gen:4,gender:"F",spouse:"Sathaiah",children:[
-      {id:"g5-venkatesh",name:"Venkatesh",role:"Son",gen:5,gender:"M",spouse:"Shirisha",children:[]},
-      {id:"g5-aravind",name:"Aravind",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-bhargavi",name:"Bhargavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+  {id:"s2-sar",name:"Sarojana",role:"Daughter",gen:3,gender:"F",spouse:"Mallaiah",children:[
+    {id:"s2sa-sa",name:"Saradha",role:"Daughter",gen:4,gender:"F",spouse:"Sathaiah",children:[
+      {id:"g5-vk",name:"Venkatesh",role:"Son",gen:5,gender:"M",spouse:"Shirisha",children:[]},
+      {id:"g5-ar",name:"Aravind",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-bh",name:"Bhargavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
     ]},
-    {id:"s2sa-srinivas",name:"Srinivas",role:"Son",gen:4,gender:"M",spouse:"Sandhya",children:[
-      {id:"g5-vaishnavi-sr",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-      {id:"g5-shivansh-sr",name:"Shivansh",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    {id:"s2sa-sr",name:"Srinivas",role:"Son",gen:4,gender:"M",spouse:"Sandhya",children:[
+      {id:"g5-vsr",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+      {id:"g5-ssh",name:"Shivansh",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
-    {id:"s2sa-shailaja",name:"Shailaja",role:"Daughter",gen:4,gender:"F",spouse:"Bixapathi",children:[
-      {id:"g5-vaishnavi-sh",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-      {id:"g5-sravani",name:"Sravani",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+    {id:"s2sa-sh",name:"Shailaja",role:"Daughter",gen:4,gender:"F",spouse:"Bixapathi",children:[
+      {id:"g5-vsh",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+      {id:"g5-svn",name:"Sravani",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
     ]},
-    {id:"s2sa-ramu",name:"Ramu",role:"Son",gen:4,gender:"M",spouse:"Renuka",children:[
-      {id:"g5-satwik-r",name:"Satwik",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-sahasra-r",name:"Sahasra",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-    ]},
-  ]},
-  {id:"s2-shankaraiah",name:"Shankaraiah",role:"Son",gen:3,gender:"M",spouse:"Sulochana",children:[
-    {id:"s2sh-anil",name:"Anil Kumar",role:"Son",gen:4,gender:"M",spouse:"Uma Devi",children:[
-      {id:"g5-nawaneeth",name:"Nawaneeth",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-tanvish",name:"Tanvish",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-    ]},
-    {id:"s2sh-renuka",name:"Renuka",role:"Daughter",gen:4,gender:"F",spouse:"Ramu",children:[
-      {id:"g5-satwik-re",name:"Satwik",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-sahasra-re",name:"Sahasra",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-    ]},
-    {id:"s2sh-sai",name:"Sai ⭐",role:"Son · Data Contributor",gen:4,gender:"M",spouse:"Mallika",note:"Data Contributor",children:[
-      {id:"g5-vihaan",name:"Vihaan Aaryan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    {id:"s2sa-rm",name:"Ramu",role:"Son",gen:4,gender:"M",spouse:"Renuka",children:[
+      {id:"g5-stw",name:"Satwik",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-shs",name:"Sahasra",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
     ]},
   ]},
-  {id:"s2-venkataiah",name:"Venkataiah",role:"Son",gen:3,gender:"M",spouse:"Durgamma",children:[
-    {id:"s2v-naresh",name:"Naresh",role:"Son",gen:4,gender:"M",spouse:"Anusha",children:[
-      {id:"g5-anuj",name:"Anuj",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-niswan",name:"Niswan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+  {id:"s2-shk",name:"Shankaraiah",role:"Son",gen:3,gender:"M",spouse:"Sulochana",children:[
+    {id:"s2sh-ak",name:"Anil Kumar",role:"Son",gen:4,gender:"M",spouse:"Uma Devi",children:[
+      {id:"g5-nw",name:"Nawaneeth",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-tv",name:"Tanvish",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
-    {id:"s2v-sandhya",name:"Sandhya",role:"Daughter",gen:4,gender:"F",spouse:"Srinivas",children:[
-      {id:"g5-vaishnavi-v",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-      {id:"g5-shivansh-v",name:"Shivansh",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    {id:"s2sh-rn",name:"Renuka",role:"Daughter",gen:4,gender:"F",spouse:"Ramu",children:[
+      {id:"g5-srw",name:"Satwik",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-shr",name:"Sahasra",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
     ]},
-    {id:"s2v-mahesh",name:"Mahesh",role:"Son",gen:4,gender:"M",spouse:"Deepa",children:[
-      {id:"g5-ishan",name:"Ishan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-vivaan",name:"Vivaan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    {id:"s2sh-si",name:"Sai",role:"Son · Data Contributor",gen:4,gender:"M",spouse:"Mallika",note:"⭐ Data Contributor",children:[
+      {id:"g5-vh",name:"Vihaan Aaryan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
   ]},
-  {id:"s2-anjaiah",name:"Anjaiah",role:"Son",gen:3,gender:"M",spouse:"Saroja",children:[
-    {id:"s2an-ajay",name:"Ajay",role:"Son",gen:4,gender:"M",spouse:"Akanksha",children:[
-      {id:"g5-babyboy",name:"Baby Boy",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
-      {id:"g5-babygirl",name:"Baby Girl",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+  {id:"s2-vnk",name:"Venkateshwarlu",role:"Son",gen:3,gender:"M",spouse:"Durgamma",children:[
+    {id:"s2v-nr",name:"Naresh",role:"Son",gen:4,gender:"M",spouse:"Anusha",children:[
+      {id:"g5-anj",name:"Anuj",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-nsw",name:"Niswan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
-    {id:"s2an-vijay",name:"Vijay",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s2an-meghana",name:"Meghana",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
-  ]},
-  {id:"s2-ravi",name:"Ravi",role:"Son",gen:3,gender:"M",spouse:"Sunitha",children:[
-    {id:"s2r-sadhana",name:"Sadhana",role:"Daughter",gen:4,gender:"F",spouse:"Chiranjeevi",children:[
-      {id:"g5-shanvika",name:"Shanvika",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
-      {id:"g5-kannaya",name:"Kannaya",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    {id:"s2v-sn",name:"Sandhya",role:"Daughter",gen:4,gender:"F",spouse:"Srinivas",children:[
+      {id:"g5-vsv",name:"Vaishnavi",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+      {id:"g5-shv",name:"Shivansh",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
-    {id:"s2r-kireeti",name:"Kireeti",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s2r-pravalika",name:"Pravalika",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
-  ]},
-  {id:"s2-shivarani",name:"Shivarani",role:"Daughter",gen:3,gender:"F",spouse:"Yadaiah",children:[
-    {id:"s2sv-ramya",name:"Ramya",role:"Daughter",gen:4,gender:"F",spouse:"Sravan",children:[
-      {id:"g5-dau1",name:"Daughter 1",role:"Daughter",gen:5,gender:"F",spouse:null,note:"Name Pending",children:[]},
-      {id:"g5-babygirl2",name:"Baby Girl",role:"Daughter",gen:5,gender:"F",spouse:null,note:"Name Pending",children:[]},
+    {id:"s2v-mh",name:"Mahesh",role:"Son",gen:4,gender:"M",spouse:"Deepa",children:[
+      {id:"g5-ish",name:"Ishan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+      {id:"g5-vvn",name:"Vivaan",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
     ]},
-    {id:"s2sv-sagarika",name:"Sagarika",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
-    {id:"s2sv-shiva",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
   ]},
-  {id:"s2-srinivas",name:"Srinivas",role:"Son",gen:3,gender:"M",spouse:"Sandhya",children:[
-    {id:"s2sr-revanth",name:"Revanth",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s2sr-gayatri",name:"Gayatri",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
+  {id:"s2-anj",name:"Anjaiah",role:"Son",gen:3,gender:"M",spouse:"Saroja",children:[
+    {id:"s2an-aj",name:"Ajay",role:"Son",gen:4,gender:"M",spouse:"Akanksha",children:[
+      {id:"g5-bb",name:"Baby Boy",role:"Son",gen:5,gender:"M",spouse:null,note:"Infant",children:[]},
+      {id:"g5-bg",name:"Baby Girl",role:"Daughter",gen:5,gender:"F",spouse:null,note:"Infant",children:[]},
+    ]},
+    {id:"s2an-vj",name:"Vijay",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s2an-mg",name:"Meghana",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
   ]},
-  {id:"s2-nagarani",name:"Nagarani",role:"Daughter",gen:3,gender:"F",spouse:"Satyanarayana",children:[
-    {id:"s2n-vinay",name:"Vinay",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s2n-chintu",name:"Chintu",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  {id:"s2-rvi",name:"Ravi",role:"Son",gen:3,gender:"M",spouse:"Sunitha",children:[
+    {id:"s2r-sd",name:"Sadhana",role:"Daughter",gen:4,gender:"F",spouse:"Chiranjeevi",children:[
+      {id:"g5-svk",name:"Shanvika",role:"Daughter",gen:5,gender:"F",spouse:null,children:[]},
+      {id:"g5-kny",name:"Kannaya",role:"Son",gen:5,gender:"M",spouse:null,children:[]},
+    ]},
+    {id:"s2r-kr",name:"Kireeti",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s2r-pv",name:"Pravalika",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
   ]},
-  {id:"s2-nagaraju",name:"Nagaraju",role:"Son",gen:3,gender:"M",spouse:"Geeta",children:[
-    {id:"s2nr-haveesh",name:"Haveesh",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s2nr-anish",name:"Anish",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  {id:"s2-svr",name:"Shivarani",role:"Daughter",gen:3,gender:"F",spouse:"Yadaiah",children:[
+    {id:"s2sv-ry",name:"Ramya",role:"Daughter",gen:4,gender:"F",spouse:"Sravan",children:[
+      {id:"g5-d1",name:"Daughter 1",role:"Daughter",gen:5,gender:"F",spouse:null,note:"Name Pending",children:[]},
+      {id:"g5-d2",name:"Baby Girl",role:"Daughter",gen:5,gender:"F",spouse:null,note:"Name Pending",children:[]},
+    ]},
+    {id:"s2sv-sg",name:"Sagarika",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
+    {id:"s2sv-sv",name:"Shiva",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  ]},
+  {id:"s2-sri",name:"Srinivas",role:"Son",gen:3,gender:"M",spouse:"Sandhya",children:[
+    {id:"s2sr-rv",name:"Revanth",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s2sr-gy",name:"Gayatri",role:"Daughter",gen:4,gender:"F",spouse:null,children:[]},
+  ]},
+  {id:"s2-ngr",name:"Nagarani",role:"Daughter",gen:3,gender:"F",spouse:"Satyanarayana",children:[
+    {id:"s2n-vn",name:"Vinay",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s2n-cn",name:"Chintu",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  ]},
+  {id:"s2-ngu",name:"Nagaraju",role:"Son",gen:3,gender:"M",spouse:"Geeta",children:[
+    {id:"s2nr-hv",name:"Haveesh",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s2nr-an",name:"Anish",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
   ]},
 ]},
-
-// ══ SON 3 ══════════════════════════════════════════
+/* ─ SON 3 ───────────────────────── */
 {id:"son3",name:"Narsaiah (Son 3)",role:"3rd Son",gen:2,gender:"M",spouse:"Ramulamma",children:[
-  {id:"s3-yadaiah",name:"Yadaiah",role:"Son",gen:3,gender:"M",spouse:"Indiramma",children:[
-    {id:"s3y-jyothi",name:"Jyothi",role:"Daughter",gen:4,gender:"F",spouse:null,note:"Spouse Not Known",children:[]},
-    {id:"s3y-geeta",name:"Geeta",role:"Daughter",gen:4,gender:"F",spouse:"Satyanarayana",children:[]},
-    {id:"s3y-shoba",name:"Shoba",role:"Daughter",gen:4,gender:"F",spouse:"Vijay",children:[]},
-    {id:"s3y-vinay",name:"Vinay",role:"Son",gen:4,gender:"M",spouse:"Tulasi",children:[]},
+  {id:"s3-yad",name:"Yadaiah",role:"Son",gen:3,gender:"M",spouse:"Indiramma",children:[
+    {id:"s3y-jy",name:"Jyothi",role:"Daughter",gen:4,gender:"F",spouse:null,note:"Spouse Not Known",children:[]},
+    {id:"s3y-gt",name:"Geeta",role:"Daughter",gen:4,gender:"F",spouse:"Satyanarayana",children:[]},
+    {id:"s3y-sh",name:"Shoba",role:"Daughter",gen:4,gender:"F",spouse:"Vijay",children:[]},
+    {id:"s3y-vn",name:"Vinay",role:"Son",gen:4,gender:"M",spouse:"Tulasi",children:[]},
   ]},
-  {id:"s3-jayaprakash",name:"Jayaprakash",role:"Son",gen:3,gender:"M",spouse:"Susheela",children:[
-    {id:"s3j-sunil",name:"Sunil",role:"Son",gen:4,gender:"M",spouse:null,note:"Spouse Not Known",children:[]},
+  {id:"s3-jp",name:"Jayaprakash",role:"Son",gen:3,gender:"M",spouse:"Susheela",children:[
+    {id:"s3j-sn",name:"Sunil",role:"Son",gen:4,gender:"M",spouse:null,note:"Spouse Not Known",children:[]},
   ]},
-  {id:"s3-gangamma",name:"Gangamma",role:"Daughter",gen:3,gender:"F",spouse:"Chandramohan",children:[
+  {id:"s3-gng",name:"Gangamma",role:"Daughter",gen:3,gender:"F",spouse:"Chandramohan",children:[
     {id:"s3g-c1",name:"Child 1",role:"Child",gen:4,gender:"U",note:"Details Pending",children:[]},
     {id:"s3g-c2",name:"Child 2",role:"Child",gen:4,gender:"U",note:"Details Pending",children:[]},
   ]},
-  {id:"s3-shivalingam",name:"Shivalingam",role:"Son",gen:3,gender:"M",spouse:"Kavita",children:[]},
+  {id:"s3-slg",name:"Shivalingam",role:"Son",gen:3,gender:"M",spouse:"Kavita",children:[]},
 ]},
-
-// ══ SON 4 ══════════════════════════════════════════
+/* ─ SON 4 ───────────────────────── */
 {id:"son4",name:"Yellaiah (Son 4)",role:"4th Son",gen:2,gender:"M",spouse:"Bayamma",children:[
-  {id:"s4-jagadeesh",name:"Jagadeesh",role:"Son",gen:3,gender:"M",spouse:"Renuka",children:[
-    {id:"s4j-padmawati",name:"Padmawati",role:"Daughter",gen:4,gender:"F",spouse:"Raju Deverakonda",children:[]},
-    {id:"s4j-shyam",name:"Shyam",role:"Son",gen:4,gender:"M",spouse:"Anusha Chandragiri",children:[]},
-    {id:"s4j-suresh",name:"Suresh",role:"Son",gen:4,gender:"M",spouse:"Manisha Kanukurthi",children:[]},
-    {id:"s4j-yadgiri",name:"Yadgiri",role:"Son",gen:4,gender:"M",spouse:"Priyanka Bedarakota",children:[]},
-    {id:"s4j-swathi",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:null,note:"Spouse Not Known",children:[]},
+  {id:"s4-jgd",name:"Jagadeesh",role:"Son",gen:3,gender:"M",spouse:"Renuka",children:[
+    {id:"s4j-pw",name:"Padmawati",role:"Daughter",gen:4,gender:"F",spouse:"Raju Deverakonda",children:[]},
+    {id:"s4j-sy",name:"Shyam",role:"Son",gen:4,gender:"M",spouse:"Anusha Chandragiri",children:[]},
+    {id:"s4j-su",name:"Suresh",role:"Son",gen:4,gender:"M",spouse:"Manisha Kanukurthi",children:[]},
+    {id:"s4j-yd",name:"Yadgiri",role:"Son",gen:4,gender:"M",spouse:"Priyanka Bedarakota",children:[]},
+    {id:"s4j-sw",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:null,note:"Spouse Not Known",children:[]},
   ]},
-  {id:"s4-prathap",name:"Prathap",role:"Son",gen:3,gender:"M",spouse:"Manamma",children:[
-    {id:"s4p-sandhya",name:"Sandhya",role:"Daughter",gen:4,gender:"F",spouse:"Anil Chandragiri",children:[]},
-    {id:"s4p-deepika",name:"Deepika",role:"Daughter",gen:4,gender:"F",spouse:"Abhinay",children:[]},
-    {id:"s4p-sainath",name:"Sainath",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  {id:"s4-prt",name:"Prathap",role:"Son",gen:3,gender:"M",spouse:"Manamma",children:[
+    {id:"s4p-sn",name:"Sandhya",role:"Daughter",gen:4,gender:"F",spouse:"Anil Chandragiri",children:[]},
+    {id:"s4p-dp",name:"Deepika",role:"Daughter",gen:4,gender:"F",spouse:"Abhinay",children:[]},
+    {id:"s4p-st",name:"Sainath",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
   ]},
-  {id:"s4-prasad",name:"Prasad",role:"Son",gen:3,gender:"M",spouse:null,children:[
-    {id:"s4pr-hemalatha",name:"Hemalatha",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
-    {id:"s4pr-mamatha",name:"Mamatha",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
+  {id:"s4-prs",name:"Prasad",role:"Son",gen:3,gender:"M",spouse:null,children:[
+    {id:"s4pr-hl",name:"Hemalatha",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
+    {id:"s4pr-mm",name:"Mamatha",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
   ]},
-  {id:"s4-baleswari",name:"Baleswari",role:"Daughter",gen:3,gender:"F",spouse:"Swamy",children:[
-    {id:"s4b-yashwanth",name:"Yashwanth",role:"Son",gen:4,gender:"M",spouse:"Sahana Ch",children:[]},
-    {id:"s4b-deemanth",name:"Deemanth",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+  {id:"s4-bal",name:"Baleswari",role:"Daughter",gen:3,gender:"F",spouse:"Swamy",children:[
+    {id:"s4b-yw",name:"Yashwanth",role:"Son",gen:4,gender:"M",spouse:"Sahana Ch",children:[]},
+    {id:"s4b-dm",name:"Deemanth",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
   ]},
-  {id:"s4-kalavathi",name:"Kalavathi",role:"Daughter",gen:3,gender:"F",spouse:"Ramesh",children:[
-    {id:"s4k-priyanka",name:"Priyanka",role:"Daughter",gen:4,gender:"F",spouse:"Yadgiri",children:[]},
-    {id:"s4k-padmawati",name:"Padmawati",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
+  {id:"s4-kal",name:"Kalavathi",role:"Daughter",gen:3,gender:"F",spouse:"Ramesh",children:[
+    {id:"s4k-pk",name:"Priyanka",role:"Daughter",gen:4,gender:"F",spouse:"Yadgiri",children:[]},
+    {id:"s4k-pd",name:"Padmawati",role:"Daughter",gen:4,gender:"F",note:"Not Available",children:[]},
   ]},
 ]},
-
-// ══ SON 5 ══════════════════════════════════════════
+/* ─ SON 5 ───────────────────────── */
 {id:"son5",name:"Ramachandraiah (Son 5)",role:"5th Son",gen:2,gender:"M",spouse:"Yellamma",children:[
-  {id:"s5-srinivas",name:"Srinivas",role:"Son",gen:3,gender:"M",spouse:"Anitha",children:[
-    {id:"s5sr-akhil",name:"Akhil",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s5sr-sowmya",name:"Sowmya",role:"Daughter",gen:4,gender:"F",spouse:"Dhanush",children:[]},
+  {id:"s5-sri",name:"Srinivas",role:"Son",gen:3,gender:"M",spouse:"Anitha",children:[
+    {id:"s5s-ak",name:"Akhil",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s5s-sw",name:"Sowmya",role:"Daughter",gen:4,gender:"F",spouse:"Dhanush",children:[]},
   ]},
-  {id:"s5-krishna",name:"Krishna",role:"Son",gen:3,gender:"M",spouse:"Manjula",children:[
-    {id:"s5k-son",name:"Son",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
-    {id:"s5k-dau",name:"Daughter",role:"Daughter",gen:4,gender:"F",note:"Name Not Known",children:[]},
+  {id:"s5-krs",name:"Krishna",role:"Son",gen:3,gender:"M",spouse:"Manjula",children:[
+    {id:"s5k-sn",name:"Son",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+    {id:"s5k-dn",name:"Daughter",role:"Daughter",gen:4,gender:"F",note:"Name Not Known",children:[]},
   ]},
-  {id:"s5-prameela",name:"Prameela",role:"Daughter",gen:3,gender:"F",spouse:"Satyanarayana",children:[
-    {id:"s5pr-swathi",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:"Mahesh",children:[]},
+  {id:"s5-prm",name:"Prameela",role:"Daughter",gen:3,gender:"F",spouse:"Satyanarayana",children:[
+    {id:"s5p-sw",name:"Swathi",role:"Daughter",gen:4,gender:"F",spouse:"Mahesh",children:[]},
   ]},
-  {id:"s5-vijaya",name:"Vijaya",role:"Daughter",gen:3,gender:"F",spouse:"Sathish",children:[
+  {id:"s5-vjy",name:"Vijaya",role:"Daughter",gen:3,gender:"F",spouse:"Sathish",children:[
     {id:"s5v-c1",name:"Child 1",role:"Child",gen:4,gender:"U",note:"Details Pending",children:[]},
     {id:"s5v-c2",name:"Child 2",role:"Child",gen:4,gender:"U",note:"Details Pending",children:[]},
     {id:"s5v-c3",name:"Child 3",role:"Child",gen:4,gender:"U",note:"Details Pending",children:[]},
   ]},
 ]},
-
-// ══ SON 6 ══════════════════════════════════════════
+/* ─ SON 6 ───────────────────────── */
 {id:"son6",name:"Papaiah (Son 6)",role:"6th Son",gen:2,gender:"M",spouse:"Radhamma",children:[
-  {id:"s6-narsaiah",name:"Narsaiah",role:"Son",gen:3,gender:"M",spouse:"Padma",children:[
-    {id:"s6n-kartik",name:"Kartik",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
-    {id:"s6n-prashanthi",name:"Prashanthi",role:"Daughter",gen:4,gender:"F",spouse:"Rajesh",children:[]},
+  {id:"s6-nrs",name:"Narsaiah",role:"Son",gen:3,gender:"M",spouse:"Padma",children:[
+    {id:"s6n-kt",name:"Kartik",role:"Son",gen:4,gender:"M",spouse:null,children:[]},
+    {id:"s6n-ps",name:"Prashanthi",role:"Daughter",gen:4,gender:"F",spouse:"Rajesh",children:[]},
   ]},
-  {id:"s6-madhu",name:"Madhu",role:"Son",gen:3,gender:"M",spouse:"Bhagya & Manju",children:[
-    {id:"s6m-saiprasanna",name:"Sai Prasanna",role:"Daughter",gen:4,gender:"F",note:"Spouse Not Known",children:[]},
-    {id:"s6m-son1",name:"Son 1",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
-    {id:"s6m-son2",name:"Son 2",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+  {id:"s6-mdh",name:"Madhu",role:"Son",gen:3,gender:"M",spouse:"Bhagya & Manju",children:[
+    {id:"s6m-sp",name:"Sai Prasanna",role:"Daughter",gen:4,gender:"F",note:"Spouse Not Known",children:[]},
+    {id:"s6m-s1",name:"Son 1",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+    {id:"s6m-s2",name:"Son 2",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
   ]},
-  {id:"s6-shivarani",name:"Shivarani",role:"Daughter",gen:3,gender:"F",spouse:"Ramu",children:[
-    {id:"s6sv-son1",name:"Son 1",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
-    {id:"s6sv-son2",name:"Son 2",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
-    {id:"s6sv-son3",name:"Son 3",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+  {id:"s6-svr",name:"Shivarani",role:"Daughter",gen:3,gender:"F",spouse:"Ramu",children:[
+    {id:"s6sv-1",name:"Son 1",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+    {id:"s6sv-2",name:"Son 2",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
+    {id:"s6sv-3",name:"Son 3",role:"Son",gen:4,gender:"M",note:"Name Not Known",children:[]},
   ]},
 ]},
-
-// ══ SON 7 ══════════════════════════════════════════
+/* ─ SON 7 ───────────────────────── */
 {id:"son7",name:"Laxmaiah (Son 7)",role:"7th Son",gen:2,gender:"M",spouse:"Gangamma",children:[]}
-
-    ] // ramaswamy children
-  }] // root children
+    ]}]
 };
 
-// ════════════════════════════════════════════════
-//  UTILITIES
-// ════════════════════════════════════════════════
-const idMap = {};
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+const idMap={}, allPeople=[];
 function buildMap(p){ idMap[p.id]=p; (p.children||[]).forEach(buildMap); }
-buildMap(TREE);
+function collect(p){ allPeople.push(p); (p.children||[]).forEach(collect); }
+buildMap(TREE); collect(TREE);
+document.getElementById('total-n').textContent = allPeople.length;
 
 function countDesc(p){
   let n=(p.children||[]).length;
   (p.children||[]).forEach(c=>{ n+=countDesc(c); });
   return n;
 }
-
-function cardClass(p){
-  const g=p.gen, isFemale=(p.gender==="F");
-  if(g===0) return "gcard-0";
-  if(g===1) return "gcard-1";
-  if(g===2) return isFemale?"gcard-2f":"gcard-2m";
-  if(g===3) return isFemale?"gcard-3f":"gcard-3m";
-  if(g===4) return isFemale?"gcard-4f":"gcard-4m";
-  if(g===5) return isFemale?"gcard-5f":"gcard-5m";
-  return "gcard-0";
+function emo(p){
+  const M=["👴","👨","👨","🧑","👦","👶"], F=["👵","👩","👩","👧","👧","👧"];
+  return p.gender==="M"?M[Math.min(p.gen,5)]:p.gender==="F"?F[Math.min(p.gen,5)]:"👶";
 }
-function badgeClass(g){ return `badge-${Math.min(g,5)}`; }
+function emoOpposite(p){
+  const M=["👴","👨","👨","🧑","👦","👶"], F=["👵","👩","👩","👧","👧","👧"];
+  return p.gender==="M"?F[Math.min(p.gen,5)]:M[Math.min(p.gen,5)];
+}
 function genLabel(g){ return ["Gen 0","Gen 1","Gen 2","Gen 3","Gen 4","Gen 5"][g]||""; }
-function genName(g){ return ["Lingaiah","Ramaswamy","Sons","Grandchildren","Great-Grandchildren","G5 Youngers"][g]||""; }
-function emoji(p){
-  if(p.gender==="M") return ["👴","👨","👨","🧑","👦","👶"][p.gen]||"👤";
-  if(p.gender==="F") return ["👵","👩","👩","👧","👧","👶"][p.gen]||"👤";
-  return "👶";
+function genName(g){  return ["Lingaiah","Ramaswamy","7 Sons","Grandchildren","G4 Members","Gen 5"][g]||""; }
+
+function ccClass(p){
+  const g=p.gen, f=p.gender==="F";
+  if(!p.spouse && p.gender==="U") return "cc-pending";
+  if(g===0) return "cc-g0";
+  if(g===1) return "cc-g1";
+  if(g===2) return f?"cc-g2f":"cc-g2m";
+  if(g===3) return f?"cc-g3f":"cc-g3m";
+  if(g===4) return f?"cc-g4f":"cc-g4m";
+  return f?"cc-g5f":"cc-g5m";
+}
+function badgeC(g){ return ["bg-g0","bg-g1","bg-g2","bg-g3","bg-g4","bg-g5"][Math.min(g,5)]; }
+
+const GC = ["#1B3A5C","#0D7377","#2563A8","#0891B2","#7C3AED","#059669"];
+
+/* ══════════════════════════════════════
+   COUPLE CARD
+══════════════════════════════════════ */
+function makeCard(p){
+  const hasKids=(p.children||[]).length>0;
+  const desc=countDesc(p), cls=ccClass(p), bc=badgeC(p.gen);
+  const oc=hasKids?`onclick="navigateTo('${p.id}')"`:'' ;
+  const clk=hasKids?'clickable':'no-kids';
+
+  const descHtml = desc>0
+    ? `<div class="cc-desc">🌿 ${desc} descendants</div>`
+    : `<div class="cc-noexp">🍃 Leaf node</div>`;
+  const explHtml = hasKids
+    ? `<div class="cc-explore">Explore →</div>`
+    : `<div></div>`;
+
+  let body='';
+  if(p.gender==="U"){
+    body=`<div class="cc-single">
+      <div class="av">👶</div>
+      <div class="info">
+        <div class="pname">${p.name}</div>
+        <div class="prole">${p.role}</div>
+        <div class="ptag tag-pending">⏳ ${p.note||'Pending'}</div>
+      </div></div>`;
+  } else if(p.spouse){
+    body=`<div class="cc-couple-row">
+      <div class="cc-person husband">
+        <div class="av">${emo(p)}</div>
+        <div class="pname">${p.name}</div>
+        <div class="prole">${p.gender==="M"?"Husband":"Wife"}</div>
+        ${p.note?`<div class="ptag tag-sai" style="margin-top:5px">${p.note}</div>`:''}
+      </div>
+      <div class="cc-heart"><div class="heart-icon">♥</div></div>
+      <div class="cc-person wife">
+        <div class="av">${emoOpposite(p)}</div>
+        <div class="pname">${p.spouse}</div>
+        <div class="prole">${p.gender==="M"?"Wife":"Husband"}</div>
+      </div>
+    </div>`;
+  } else {
+    const tag = p.note
+      ? `<div class="ptag tag-pending">⏳ ${p.note}</div>`
+      : `<div class="ptag tag-unmarried">💍 Unmarried</div>`;
+    body=`<div class="cc-single">
+      <div class="av">${emo(p)}</div>
+      <div class="info">
+        <div class="pname">${p.name}</div>
+        <div class="prole">${p.role}</div>
+        ${tag}
+      </div></div>`;
+  }
+
+  return `<div class="couple-card ${cls} ${clk}" ${oc}>
+    <span class="cc-badge ${bc}">${genLabel(p.gen)}</span>
+    <div class="cc-body">
+      ${body}
+      <div class="cc-footer">${descHtml}${explHtml}</div>
+    </div>
+  </div>`;
 }
 
-function spouseTag(p){
-  if(!p.spouse && !p.note) return `<span class="tag-unmarried">Unmarried</span>`;
-  if(!p.spouse && p.note) return `<span class="tag-pending">${p.note}</span>`;
-  let t = `<span class="tag-married">♡ ${p.spouse}</span>`;
-  if(p.note) t += ` <span class="tag-sai">⭐ ${p.note}</span>`;
-  return t;
-}
-
-// ════════════════════════════════════════════════
-//  NAVIGATION
-// ════════════════════════════════════════════════
-let navHistory=[], current=null;
-
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+let history2=[], current=null;
 function navigateTo(id){
   const p=idMap[id]; if(!p) return;
-  if(current) navHistory.push(current);
-  current=p;
-  updateBC(); renderPerson(p);
+  if(current) history2.push(current);
+  current=p; updateBC(); renderPerson(p);
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function navigateBack(idx){
-  const target=navHistory[idx];
-  navHistory=navHistory.slice(0,idx);
-  current=target; updateBC(); renderPerson(target);
+function goBack(i){
+  const t=history2[i]; history2=history2.slice(0,i);
+  current=t; updateBC(); renderPerson(t);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function showHome(){
-  navHistory=[]; current=null; updateBC(); renderHome();
+  history2=[]; current=null; updateBC(); renderHome();
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function updateBC(){
-  const bc=document.getElementById('breadcrumb');
-  let html=`<button class="bc-btn" onclick="showHome()">🏠 Home</button>`;
-  navHistory.forEach((p,i)=>{
-    html+=`<span class="bc-sep">›</span>
-           <button class="bc-btn" onclick="navigateBack(${i})">${p.name.replace(" ⭐","")}</button>`;
+  let h=`<button class="bc-btn" onclick="showHome()">🏠 Home</button>`;
+  history2.forEach((p,i)=>{
+    h+=`<span class="bc-sep">›</span><button class="bc-btn" onclick="goBack(${i})">${p.name}</button>`;
   });
-  if(current){
-    html+=`<span class="bc-sep">›</span>
-           <button class="bc-btn active">${current.name.replace(" ⭐","")}</button>`;
-  }
-  bc.innerHTML=html;
+  if(current) h+=`<span class="bc-sep">›</span><button class="bc-btn active">${current.name}</button>`;
+  document.getElementById('breadcrumb').innerHTML=h;
 }
 
-// ════════════════════════════════════════════════
-//  RENDER HOME
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════
+   HOME
+══════════════════════════════════════ */
 function renderHome(){
-  const app=document.getElementById('app');
   const sons=TREE.children[0].children;
-  const totalG3=sons.reduce((a,s)=>a+s.children.length,0);
-  let totalG4=0,totalG5=0;
-  sons.forEach(s=>s.children.forEach(c=>{
-    totalG4+=c.children.length;
-    c.children.forEach(g=>{totalG5+=g.children.length;});
-  }));
+  const tG3=sons.reduce((a,s)=>a+s.children.length,0);
+  let tG4=0,tG5=0;
+  sons.forEach(s=>s.children.forEach(c=>{ tG4+=c.children.length; c.children.forEach(g=>{ tG5+=g.children.length; }); }));
 
-  // search index
-  const allPeople=[];
-  function collect(p){ allPeople.push(p); (p.children||[]).forEach(collect); }
-  collect(TREE);
-
-  app.innerHTML=`
-  <div class="welcome-banner fade-up">
-    <h2>Ramaswamy Family Heritage 🌳</h2>
-    <p>A living record of five generations — from Lingaiah, the root ancestor, to the newest generation of great-great-grandchildren. Click any family member to explore their branch.</p>
-    <div class="lineage">
-      <span class="lineage-step">👴 Lingaiah</span><span class="lineage-arr">→</span>
-      <span class="lineage-step">👨 Ramaswamy</span><span class="lineage-arr">→</span>
-      <span class="lineage-step">7 Sons</span><span class="lineage-arr">→</span>
-      <span class="lineage-step">Grandchildren</span><span class="lineage-arr">→</span>
-      <span class="lineage-step">Great-Grandchildren</span><span class="lineage-arr">→</span>
-      <span class="lineage-step">⭐ Gen 5</span>
+  document.getElementById('app').innerHTML=`
+  <div class="welcome fade-up">
+    <h2>The <em>Ramaswamy</em><br>Family Heritage</h2>
+    <p>A living record spanning five generations — from Lingaiah, the root ancestor, to the newest members of Generation 5. Tap any couple card to explore their branch of the family.</p>
+    <div class="lineage-strip">
+      <span class="ls-node">👴 Lingaiah</span><span class="ls-arr">›</span>
+      <span class="ls-node">👨 Ramaswamy</span><span class="ls-arr">›</span>
+      <span class="ls-node">7 Sons</span><span class="ls-arr">›</span>
+      <span class="ls-node">Grandchildren</span><span class="ls-arr">›</span>
+      <span class="ls-node">Great-Grandchildren</span><span class="ls-arr">›</span>
+      <span class="ls-node">⭐ Gen 5</span>
     </div>
   </div>
 
-  <div class="stats-row fade-up fade-up-d1">
-    <div class="stat-card s1"><div class="icon">🌱</div><div class="num">5</div><div class="lbl">Generations</div></div>
-    <div class="stat-card s2"><div class="icon">👨‍👩‍👧‍👦</div><div class="num">7</div><div class="lbl">Sons of Ramaswamy</div></div>
-    <div class="stat-card s3"><div class="icon">🧑</div><div class="num">${totalG3}</div><div class="lbl">Grandchildren (G3)</div></div>
-    <div class="stat-card s4"><div class="icon">👦</div><div class="num">${totalG4}</div><div class="lbl">Great-Grandchildren (G4)</div></div>
-    <div class="stat-card s5"><div class="icon">👶</div><div class="num">${totalG5}</div><div class="lbl">Gen 5 Members</div></div>
+  <div class="stats-row fade-up d1">
+    <div class="stat-card"><div class="sbar" style="background:${GC[0]}"></div><div class="si">🌱</div><div class="sn">5</div><div class="sl">Generations</div></div>
+    <div class="stat-card"><div class="sbar" style="background:${GC[1]}"></div><div class="si">👨‍👩‍👧</div><div class="sn">7</div><div class="sl">Sons</div></div>
+    <div class="stat-card"><div class="sbar" style="background:${GC[2]}"></div><div class="si">🧑</div><div class="sn">${tG3}</div><div class="sl">Grandchildren</div></div>
+    <div class="stat-card"><div class="sbar" style="background:${GC[3]}"></div><div class="si">👦</div><div class="sn">${tG4}</div><div class="sl">G4 Members</div></div>
+    <div class="stat-card"><div class="sbar" style="background:${GC[4]}"></div><div class="si">👶</div><div class="sn">${tG5}</div><div class="sl">Gen 5</div></div>
+    <div class="stat-card"><div class="sbar" style="background:${GC[5]}"></div><div class="si">❤️</div><div class="sn">${allPeople.length}</div><div class="sl">Total</div></div>
   </div>
 
-  <div class="search-wrap fade-up fade-up-d2">
+  <div class="search-wrap fade-up d2">
     <span class="search-icon">🔍</span>
-    <input class="search-inp" placeholder="Search any family member by name…" oninput="doSearch(this.value)" id="search-inp"/>
-    <div class="search-results" id="search-results"></div>
+    <input class="search-inp" placeholder="Search any family member or spouse name…" oninput="doSearch(this.value)" id="s-inp"/>
+    <div class="search-hits" id="s-hits"></div>
   </div>
 
-  <div class="gen-timeline fade-up fade-up-d2">
-    ${[0,1,2,3,4,5].map(g=>{
-      let cnt=0; allPeople.forEach(p=>{ if(p.gen===g) cnt++; });
-      return `<div class="gen-pill" onclick="filterGen(${g})">
-        <div class="gp-label">${genLabel(g)}</div>
-        <div class="gp-name">${genName(g)}</div>
-        <div class="gp-count">${cnt} members</div>
+  <div class="gen-bar fade-up d2">
+    ${[0,1,2,3,4,5].map((g,i)=>{
+      const cnt=allPeople.filter(p=>p.gen===g).length;
+      return `<div class="gen-tab" onclick="filterGen(${g})">
+        <div class="gt-label">${genLabel(g)}</div>
+        <div class="gt-name">${genName(g)}</div>
+        <div class="gt-count" style="color:${GC[i]}">${cnt}</div>
       </div>`;
     }).join('')}
   </div>
 
-  <div class="fade-up fade-up-d3">
-    <div class="section-label">Root & Generation 1</div>
-    <div class="cards-grid">
-      ${makeCard(TREE)}
-      ${makeCard(TREE.children[0])}
-    </div>
+  <div class="fade-up d3">
+    <div class="sec-label"><div class="sec-dot" style="background:${GC[0]}"></div>Root Ancestor & Generation 1</div>
+    <div class="cards-grid">${makeCard(TREE)}${makeCard(TREE.children[0])}</div>
 
-    <div class="section-label">Generation 2 — Seven Sons of Ramaswamy</div>
-    <div class="cards-grid">
-      ${sons.map(s=>makeCard(s)).join('')}
-    </div>
+    <div class="sec-label"><div class="sec-dot" style="background:${GC[2]}"></div>Generation 2 — Seven Sons of Ramaswamy</div>
+    <div class="cards-grid">${sons.map(s=>makeCard(s)).join('')}</div>
   </div>`;
 }
 
-// ════════════════════════════════════════════════
-//  RENDER PERSON
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════
+   PERSON VIEW
+══════════════════════════════════════ */
 function renderPerson(p){
-  const app=document.getElementById('app');
-  const children=p.children||[];
-  const sons=children.filter(c=>c.gender==="M"||c.role.toLowerCase().includes("son"));
-  const daughters=children.filter(c=>c.gender==="F"||c.role.toLowerCase().includes("daughter"));
-  const others=children.filter(c=>c.gender==="U");
-  const desc=countDesc(p);
+  const ch=p.children||[], desc=countDesc(p);
+  const sons=ch.filter(c=>c.gender==="M");
+  const daus=ch.filter(c=>c.gender==="F");
+  const pend=ch.filter(c=>c.gender==="U");
 
-  app.innerHTML=`
-  <div class="person-hero hero-g${p.gen} fade-up">
-    <div class="hero-avatar">${emoji(p)}</div>
-    <div class="hero-info">
-      <div class="hero-name">${p.name}</div>
-      <div class="hero-meta">${p.role} &nbsp;·&nbsp; ${genLabel(p.gen)}</div>
-      <div class="hero-spouse" style="margin-top:10px;">${spouseTag(p)}</div>
-      <div class="hero-chips">
-        <span class="chip chip-gen">${genLabel(p.gen)}</span>
-        ${p.gender==="M"?'<span class="chip chip-male">♂ Male</span>':''}
-        ${p.gender==="F"?'<span class="chip chip-female">♀ Female</span>':''}
-        ${children.length>0?`<span class="chip chip-ch">👶 ${children.length} Children</span>`:'<span class="chip chip-ch">🍃 No children recorded</span>'}
-        ${desc>0?`<span class="chip chip-desc">🌿 ${desc} descendants</span>`:''}
-      </div>
+  let heroBody='';
+  if(p.spouse){
+    heroBody=`
+      <div class="hero-couple">
+        <div class="hero-person husband">
+          <div class="av">${emo(p)}</div>
+          <div class="pname">${p.name}</div>
+          <div class="prole">${p.role}</div>
+          ${p.note?`<div class="chip chip-note" style="margin-top:8px">${p.note}</div>`:''}
+        </div>
+        <div class="hero-heart">
+          <div class="hero-heart-icon">♥</div>
+          <div class="hero-married-lbl">MARRIED</div>
+        </div>
+        <div class="hero-person wife">
+          <div class="av">${emoOpposite(p)}</div>
+          <div class="pname">${p.spouse}</div>
+          <div class="prole">Spouse</div>
+        </div>
+      </div>`;
+  } else {
+    heroBody=`
+      <div class="hero-couple">
+        <div class="hero-person husband" style="background:var(--bg)">
+          <div class="av">${emo(p)}</div>
+          <div class="pname">${p.name}</div>
+          <div class="prole">${p.role}</div>
+          ${p.note
+            ?`<div class="chip chip-note" style="margin-top:8px">⏳ ${p.note}</div>`
+            :`<div class="ptag tag-unmarried" style="margin-top:8px;display:inline-block">💍 Unmarried</div>`}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('app').innerHTML=`
+  <div class="person-hero ph-g${Math.min(p.gen,5)} fade-up">
+    ${heroBody}
+    <div class="hero-chips">
+      <span class="chip chip-gen">${genLabel(p.gen)}</span>
+      ${ch.length?`<span class="chip chip-ch">👶 ${ch.length} Children</span>`
+                 :`<span class="chip" style="background:#F1F5F9;color:var(--muted);border-color:var(--line-lt)">🍃 Leaf node</span>`}
+      ${desc>0?`<span class="chip chip-desc">🌿 ${desc} descendants</span>`:''}
     </div>
   </div>
 
-  ${sons.length>0?`
-  <div class="fade-up fade-up-d1">
-    <div class="section-label">Sons (${sons.length})</div>
+  ${sons.length?`<div class="fade-up d1">
+    <div class="sec-label"><div class="sec-dot" style="background:var(--blue)"></div>Sons (${sons.length})</div>
     <div class="cards-grid">${sons.map(c=>makeCard(c)).join('')}</div>
   </div>`:''}
 
-  ${daughters.length>0?`
-  <div class="fade-up fade-up-d2">
-    <div class="section-label">Daughters (${daughters.length})</div>
-    <div class="cards-grid">${daughters.map(c=>makeCard(c)).join('')}</div>
+  ${daus.length?`<div class="fade-up d2">
+    <div class="sec-label"><div class="sec-dot" style="background:var(--plum)"></div>Daughters (${daus.length})</div>
+    <div class="cards-grid">${daus.map(c=>makeCard(c)).join('')}</div>
   </div>`:''}
 
-  ${others.length>0?`
-  <div class="fade-up fade-up-d3">
-    <div class="section-label">Children — Details Pending (${others.length})</div>
-    <div class="cards-grid">${others.map(c=>makeCard(c)).join('')}</div>
+  ${pend.length?`<div class="fade-up d3">
+    <div class="sec-label"><div class="sec-dot" style="background:var(--faint)"></div>Children — Details Pending (${pend.length})</div>
+    <div class="cards-grid">${pend.map(c=>makeCard(c)).join('')}</div>
   </div>`:''}
 
-  ${children.length===0?`
-  <div style="background:white;border-radius:16px;padding:40px;text-align:center;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05);">
-    <div style="font-size:48px;margin-bottom:12px;">🍃</div>
-    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);">Leaf of the Family Tree</div>
-    <div style="font-size:14px;color:var(--slate);margin-top:8px;">No children recorded for ${p.name} yet.</div>
+  ${!ch.length?`<div style="background:var(--white);border:1.5px solid var(--line-lt);border-radius:20px;padding:48px;text-align:center;box-shadow:0 3px 14px rgba(27,58,92,0.07)">
+    <div style="font-size:52px;margin-bottom:14px">🍃</div>
+    <div style="font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--navy)">Leaf of the Family Tree</div>
+    <div style="font-size:14px;color:var(--muted);margin-top:8px">No children recorded for ${p.name} yet.</div>
   </div>`:''}`;
 }
 
-// ════════════════════════════════════════════════
-//  CARD BUILDER
-// ════════════════════════════════════════════════
-function makeCard(p){
-  const hasKids=(p.children||[]).length>0;
-  const desc=countDesc(p);
-  const cls=cardClass(p);
-  const bc=badgeClass(p.gen);
-  const clickable=hasKids;
-  const spouseHtml=p.spouse
-    ? `<div class="card-spouse">${p.spouse}</div>`
-    : (p.note ? `<div style="font-size:10px;color:var(--gold);margin-top:4px;font-style:italic;">${p.note}</div>` : '');
-
-  return `<div class="person-card ${cls} ${clickable?'clickable':'no-kids'}"
-    onclick="${clickable?`navigateTo('${p.id}')`:''}"
-    title="${p.name}${p.spouse?' · '+p.spouse:''}">
-    <span class="card-badge ${bc}">${genLabel(p.gen)}</span>
-    <div class="card-emoji">${emoji(p)}</div>
-    <div class="card-name">${p.name}</div>
-    <div class="card-role">${p.role}</div>
-    ${spouseHtml}
-    ${desc>0?`<div class="card-desc-count">🌿 ${desc} descendants</div>`:''}
-  </div>`;
-}
-
-// ════════════════════════════════════════════════
-//  SEARCH
-// ════════════════════════════════════════════════
-const allPeople=[];
-function collectAll(p){ allPeople.push(p); (p.children||[]).forEach(collectAll); }
-collectAll(TREE);
-
+/* ══════════════════════════════════════
+   SEARCH
+══════════════════════════════════════ */
 function doSearch(q){
-  const res=document.getElementById('search-results');
-  if(!q||q.length<2){ res.innerHTML=''; return; }
-  const hits=allPeople.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).slice(0,12);
-  if(!hits.length){ res.innerHTML=`<div style="font-size:12px;color:var(--slate);padding:6px;">No results found</div>`; return; }
-  res.innerHTML=hits.map(p=>`
-    <div class="search-result-tag" onclick="navigateTo('${p.id}')">
-      ${emoji(p)} <strong>${p.name}</strong>
-      <span style="opacity:0.6;font-size:10px;">${genLabel(p.gen)}</span>
+  const el=document.getElementById('s-hits'); if(!el) return;
+  if(!q||q.length<2){ el.innerHTML=''; return; }
+  const hits=allPeople.filter(p=>
+    p.name.toLowerCase().includes(q.toLowerCase())||
+    (p.spouse||'').toLowerCase().includes(q.toLowerCase())
+  ).slice(0,14);
+  if(!hits.length){ el.innerHTML=`<div style="font-size:12px;color:var(--faint);padding:6px">No results</div>`; return; }
+  el.innerHTML=hits.map(p=>`
+    <div class="search-hit" onclick="navigateTo('${p.id}')">
+      ${emo(p)} <strong>${p.name}</strong>
+      <span style="color:var(--faint);font-size:10px;font-family:'JetBrains Mono',monospace">${genLabel(p.gen)}</span>
+      ${p.spouse?`<span style="color:var(--rose);font-size:10px">♥ ${p.spouse}</span>`:''}
     </div>`).join('');
 }
 
-// ════════════════════════════════════════════════
-//  GEN FILTER
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════
+   GEN FILTER
+══════════════════════════════════════ */
 function filterGen(g){
-  const pills=document.querySelectorAll('.gen-pill');
-  pills.forEach((p,i)=>p.classList.toggle('active',i===g));
   const members=allPeople.filter(p=>p.gen===g);
-  const app=document.getElementById('app');
-
-  // Keep stats + banner, replace bottom
-  const banner=document.querySelector('.welcome-banner');
-  const stats=document.querySelector('.stats-row');
-  const timeline=document.querySelector('.gen-timeline');
-  const searchW=document.querySelector('.search-wrap');
-
-  app.innerHTML=`
-  ${banner ? banner.outerHTML : ''}
-  ${stats  ? stats.outerHTML  : ''}
-  ${searchW? searchW.outerHTML:''}
-  ${timeline?timeline.outerHTML:''}
-  <div>
-    <div class="section-label">${genLabel(g)} — ${genName(g)} (${members.length} members)</div>
+  document.getElementById('app').innerHTML=`
+  <div class="welcome fade-up" style="padding:24px 32px">
+    <h2 style="font-size:26px">The <em>Ramaswamy</em> Family Heritage</h2>
+    <div class="lineage-strip" style="margin-top:12px">
+      <span class="ls-node">👴 Lingaiah</span><span class="ls-arr">›</span>
+      <span class="ls-node">👨 Ramaswamy</span><span class="ls-arr">›</span>
+      <span class="ls-node">7 Sons</span><span class="ls-arr">›</span>
+      <span class="ls-node">Grandchildren</span><span class="ls-arr">›</span>
+      <span class="ls-node">G4</span><span class="ls-arr">›</span>
+      <span class="ls-node">Gen 5</span>
+    </div>
+  </div>
+  <div class="search-wrap fade-up d1">
+    <span class="search-icon">🔍</span>
+    <input class="search-inp" placeholder="Search…" oninput="doSearch(this.value)" id="s-inp"/>
+    <div class="search-hits" id="s-hits"></div>
+  </div>
+  <div class="gen-bar fade-up d1">
+    ${[0,1,2,3,4,5].map((gi,i)=>{
+      const cnt=allPeople.filter(p=>p.gen===gi).length;
+      return `<div class="gen-tab${gi===g?' active':''}" onclick="filterGen(${gi})">
+        <div class="gt-label">${genLabel(gi)}</div>
+        <div class="gt-name">${genName(gi)}</div>
+        <div class="gt-count" style="color:${gi===g?'#93C5FD':GC[i]}">${cnt}</div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="fade-up d2">
+    <div class="sec-label">
+      <div class="sec-dot" style="background:${GC[Math.min(g,5)]}"></div>
+      ${genLabel(g)} — ${genName(g)} · ${members.length} members
+    </div>
     <div class="cards-grid">${members.map(p=>makeCard(p)).join('')}</div>
   </div>`;
-
-  // Re-bind search
-  const inp=document.getElementById('search-inp');
-  if(inp){ inp.oninput=function(){ doSearch(this.value); }; }
-
-  // Re-bind gen pills
-  document.querySelectorAll('.gen-pill').forEach((pill,i)=>{
-    pill.onclick=()=>filterGen(i);
-    pill.classList.toggle('active',i===g);
-  });
 }
 
-// ════════════════════════════════════════════════
-//  DOWNLOAD
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════
+   DOWNLOAD
+══════════════════════════════════════ */
 function downloadPage(){
-  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='Ramaswamy_Family_Tree_Dashboard.html';
+  a.href=URL.createObjectURL(b);
+  a.download='Ramaswamy_Family_Heritage.html';
   a.click();
 }
 
-// ════════════════════════════════════════════════
-//  INIT
-// ════════════════════════════════════════════════
 showHome();
 </script>
 </body>
